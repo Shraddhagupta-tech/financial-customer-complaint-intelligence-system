@@ -31,14 +31,14 @@ SELECT
     ROUND(
         (complaint_count - previous_month_complaints) * 100.0 /
         NULLIF(previous_month_complaints, 0), 2
-    ) AS mom_growth_percentage,
+    ) AS month_growth_percentage,
     previous_year_complaints,
     ROUND(
         (complaint_count - previous_year_complaints) * 100.0 /
         NULLIF(previous_year_complaints, 0), 2
-    ) AS yoy_growth_percentage
+    ) AS year_growth_percentage
 FROM comparison
-ORDER BY complaint_month;
+ORDER BY complaint_month desc
 
 -- 3. Which months or quarters experience the highest complaint volumes?
 SELECT
