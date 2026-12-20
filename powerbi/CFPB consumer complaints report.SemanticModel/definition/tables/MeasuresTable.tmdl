@@ -1,0 +1,149 @@
+table MeasuresTable
+	lineageTag: 876d3e2d-8f4a-493d-aea1-8c051bc161dc
+
+	measure 'Timely Response Percent' = ROUND(DIVIDE(CALCULATE(COUNTROWS('responses'),'responses'[timely_response]=TRUE()),COUNTROWS('complaints'),0)*100,2)
+		lineageTag: ada6c072-d49c-4e21-804e-267ead313abb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Untimely response percentage' = ROUND(DIVIDE(CALCULATE(COUNTROWS('responses'),'responses'[timely_response]=FALSE()),COUNTROWS('complaints'),0)*100,2)
+		lineageTag: 5eb8a654-e190-49ae-b9ba-f1416ab89253
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Complaints' = COUNTROWS('complaints')
+		formatString: 0
+		lineageTag: e9e480f7-d45e-4f6f-a2fb-98dc3358e5f3
+
+	measure 'Previous Month Complaints' = CALCULATE([Total Complaints],DATEADD(DateTable[Date],-1,MONTH))
+		formatString: 0
+		lineageTag: 496709a9-2100-4f3c-91ff-91c3c1f2474c
+
+	measure 'Month Growth Percentage' =
+			
+			VAR CurrentMonthCount = [Total Complaints]
+			VAR PrevMonthCount = [Previous Month Complaints]
+			RETURN
+			    DIVIDE(
+			        CurrentMonthCount - PrevMonthCount,
+			        PrevMonthCount,
+			        BLANK()
+			    ) * 100
+		lineageTag: 6e55f8f5-7759-43a4-8313-9f40b33c6e88
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Previous Year Complaints' =
+			
+			CALCULATE(
+			    [Total Complaints],
+			    DATEADD(DateTable[Date], -1, YEAR)
+			)
+		formatString: 0
+		lineageTag: 65b1e217-4e48-4673-9f9a-c7f25ce378a6
+
+	measure 'Year Growth Percentage' =
+			
+			VAR CurrentMonthCount = [Total Complaints]
+			VAR PreviousYearCount = [Previous Year Complaints]
+			RETURN
+			    DIVIDE(
+			        CurrentMonthCount - PreviousYearCount,
+			        PreviousYearCount,
+			        BLANK()
+			    ) * 100
+		lineageTag: 4454350b-5493-4678-a525-3732d6ebed56
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Complaint Percentage' =
+			
+			ROUND(DIVIDE(
+			    [Total Complaints],
+			    CALCULATE(
+			        [Total Complaints],
+			        ALL(Products)
+			    )
+			) * 100,2)
+		lineageTag: a901257e-64f8-47c4-9f4c-305f30f7b2e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Products Count' = ```
+			DISTINCTCOUNT(products[id]) 
+			```
+		formatString: 0
+		lineageTag: 70a452ab-dca4-4651-9f35-ecfd07a019c1
+
+	measure 'Years With Complaints' = COUNTROWS(FILTER(VALUES(DateTable[Year]),[Total Complaints]>0))
+		formatString: 0
+		lineageTag: 57cbbb17-0a96-4fee-ac22-68233ca34ac4
+
+	measure 'Average Yearly Complaints' = ```
+			AVERAGEX(FILTER(VALUES(DateTable[Year]),[Total Complaints]>0),[Total Complaints]) 
+			```
+		lineageTag: 5785508d-8f33-4aab-b2b3-cc5ff5263564
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Min Yearly Complaints' = ```
+			MINX(FILTER(VALUES(DateTable[Year]),[Total Complaints]>0),[Total Complaints]) 
+			```
+		formatString: 0
+		lineageTag: afc48667-5873-4ffb-8b5d-6319c7054bd3
+
+	measure 'Max Yearly Complaints' = ```
+			MAXX(FILTER(VALUES(DateTable[Year]),[Total Complaints]),[Total Complaints]) 
+			```
+		formatString: 0
+		lineageTag: bddb9c88-a72e-41ae-a0e6-bf4e8dbe236a
+
+	measure 'Issue Count' = ```
+			DISTINCTCOUNT(issues[id]) 
+			```
+		formatString: 0
+		lineageTag: 6139f308-6877-471b-964c-f890555f0666
+
+	measure 'Timely Response Count' = ```
+			CALCULATE(COUNTROWS(responses),responses[timely_response]=TRUE()) 
+			```
+		formatString: 0
+		lineageTag: 68900b1a-c497-49c4-a1dd-1a8af219be5a
+
+	measure 'Untimely Response Count' = CALCULATE(COUNTROWS(responses),responses[timely_response]=FALSE())
+		formatString: 0
+		lineageTag: 24e5c541-c134-436a-9908-07f2063eb2d9
+
+	measure 'Previous Month Responses' = CALCULATE([Total Responses],DATEADD(DateTable[Date],-1,MONTH))
+		formatString: 0
+		lineageTag: d31e4a0d-a89d-4eb2-b6cb-a882a2c3ec62
+
+	measure 'Total Responses' =
+			
+			COUNTROWS(responses)
+		formatString: 0
+		lineageTag: 47ac9b4e-e836-4a09-9af9-44e8f52820b7
+
+	measure 'MoM Response Growth %' =
+			
+			DIVIDE(
+			    [Total Responses] - [Previous Month Responses],
+			    [Previous Month Responses],
+			    BLANK()
+			)
+		lineageTag: d992284f-7c39-4f99-a068-ba98bb84de2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MeasuresTable = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

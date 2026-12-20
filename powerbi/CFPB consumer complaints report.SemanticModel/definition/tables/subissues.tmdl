@@ -1,0 +1,42 @@
+table subissues
+	lineageTag: 28c2b177-9540-44da-9d1d-328972fd294b
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fdcf65b-7683-4492-968f-657deb110c16
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 23d3023f-62e4-430b-9560-5dfb964a7a05
+		summarizeBy: none
+		sourceColumn: issue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 10453aa6-6315-4d94-b0b0-8897675ac1e9
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition subissues = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "consumer_complaints_db"),
+				    public_subissues = Source{[Schema="public",Item="subissues"]}[Data]
+				in
+				    public_subissues
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

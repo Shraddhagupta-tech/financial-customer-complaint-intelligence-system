@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["issues","products","complaints","states","subissues","responses","submitted_via","subproducts","MeasuresTable"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table issues
+ref table products
+ref table complaints
+ref table DateTableTemplate_f71b2d05-692c-4b6b-b00a-834f7f33ef08
+ref table LocalDateTable_1ee5e3d3-1d11-4e13-a660-eaff5e78f381
+ref table states
+ref table subissues
+ref table responses
+ref table submitted_via
+ref table subproducts
+ref table MeasuresTable
+ref table DateTable
+ref table LocalDateTable_1f86da9a-077f-4594-998e-1423e6b0bc15
+ref table LocalDateTable_1f1b19d1-8636-48c7-859a-96e5d5b45230
+
+ref cultureInfo en-US
+

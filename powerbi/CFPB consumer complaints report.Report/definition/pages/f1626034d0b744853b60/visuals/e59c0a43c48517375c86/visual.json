@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "e59c0a43c48517375c86",
+  "position": {
+    "x": 550.13692891739754,
+    "y": 141.15355413012173,
+    "z": 5000,
+    "height": 419.84134048959288,
+    "width": 1369.9133394423354,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "products"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "products.name",
+              "nativeQueryRef": "name",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Years With Complaints"
+                }
+              },
+              "queryRef": "MeasuresTable.Years With Complaints",
+              "nativeQueryRef": "Years With Complaints"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Average Yearly Complaints"
+                }
+              },
+              "queryRef": "MeasuresTable.Average Yearly Complaints",
+              "nativeQueryRef": "Average Yearly Complaints"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Min Yearly Complaints"
+                }
+              },
+              "queryRef": "MeasuresTable.Min Yearly Complaints",
+              "nativeQueryRef": "Min Yearly Complaints"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MeasuresTable"
+                    }
+                  },
+                  "Property": "Max Yearly Complaints"
+                }
+              },
+              "queryRef": "MeasuresTable.Max Yearly Complaints",
+              "nativeQueryRef": "Max Yearly Complaints"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

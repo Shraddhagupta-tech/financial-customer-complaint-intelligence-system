@@ -1,0 +1,75 @@
+relationship 7f4f0ee8-f8fd-443b-ac8b-9a35be28e08f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: complaints.date_sent_to_company
+	toColumn: LocalDateTable_1ee5e3d3-1d11-4e13-a660-eaff5e78f381.Date
+
+relationship df11cfb4-30c5-499b-b288-f899101c6484
+	fromColumn: complaints.issue_id
+	toColumn: issues.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship df924f72-0746-4538-9cc4-6e3c37783739
+	fromColumn: complaints.product_id
+	toColumn: products.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship f86971d2-a4fe-431e-bff1-5684c267ec39
+	fromColumn: complaints.state_id
+	toColumn: states.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0835ad82-2981-486a-9de1-f0771c56eae7
+	fromColumn: complaints.subissue_id
+	toColumn: subissues.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 36f2a52b-9578-448b-83ef-322a5582a03a
+	fromColumn: complaints.submitted_via_id
+	toColumn: submitted_via.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 30184d87-c21c-4673-888a-47298d5d5cbf
+	fromColumn: complaints.subproduct_id
+	toColumn: subproducts.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3aa2f7bd-3a96-491f-8b78-c65d0a2b8f59
+	isActive: false
+	fromColumn: subissues.issue_id
+	toColumn: issues.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0be0bb8a-e013-4287-911f-886a3583329f
+	isActive: false
+	fromColumn: subproducts.product_id
+	toColumn: products.id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8f12c378-c733-9d62-9451-d86870878cd6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: responses.complaint_id
+	toColumn: complaints.id
+
+relationship e53b9f21-07f0-4ba7-9c24-92aca2fc926a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_1f86da9a-077f-4594-998e-1423e6b0bc15.Date
+
+relationship a2d4e274-d83c-4774-ba88-126a708f2788
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.'Complaint Month'
+	toColumn: LocalDateTable_1f1b19d1-8636-48c7-859a-96e5d5b45230.Date
+
+relationship de9a514d-5836-7e55-2784-b3feb6b10bdd
+	fromColumn: complaints.date_received
+	toColumn: DateTable.Date
+

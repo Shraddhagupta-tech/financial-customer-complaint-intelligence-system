@@ -1,0 +1,176 @@
+table complaints
+	lineageTag: 6276216a-18c3-42b8-8132-ee76aac73f10
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ecfd753-de8d-4ea7-a7c1-712089a05676
+		summarizeBy: none
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 191eb0b8-d707-478d-a39d-980af05b53f7
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column issue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 91c33bd0-0e97-4063-9c17-5c6d3d8dd763
+		summarizeBy: none
+		sourceColumn: issue_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column subproduct_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cc790655-1525-4cd1-a595-fb4c7fd2751e
+		summarizeBy: none
+		sourceColumn: subproduct_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column subissue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e0f9200f-83b7-41cc-8006-0d86b3ee3e2f
+		summarizeBy: none
+		sourceColumn: subissue_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_received
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f2c3f63-8374-41c6-b585-50d81233db9d
+		summarizeBy: none
+		sourceColumn: date_received
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_sent_to_company
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce11043a-e91d-4955-8993-d9238ad7ed08
+		summarizeBy: none
+		sourceColumn: date_sent_to_company
+
+		variation Variation
+			isDefault
+			relationship: 7f4f0ee8-f8fd-443b-ac8b-9a35be28e08f
+			defaultHierarchy: LocalDateTable_1ee5e3d3-1d11-4e13-a660-eaff5e78f381.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column state_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d2655649-1fac-44e3-a486-183cb4dc9ff0
+		summarizeBy: none
+		sourceColumn: state_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code
+		dataType: string
+		lineageTag: d5786ca0-fcb9-4618-92b9-ce4404ac0101
+		summarizeBy: none
+		sourceColumn: zip_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column submitted_via_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d5053b31-fb37-4112-9baa-dedf04d103a0
+		summarizeBy: none
+		sourceColumn: submitted_via_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column tags
+		dataType: string
+		lineageTag: d5a61911-643f-443c-9483-a29101d5a99d
+		summarizeBy: none
+		sourceColumn: tags
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column consumer_complaint_narrative
+		dataType: string
+		lineageTag: 27dcf4a8-cba3-4f97-b0f4-dc73429ec89e
+		summarizeBy: none
+		sourceColumn: consumer_complaint_narrative
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column consumer_consent_provided
+		dataType: string
+		lineageTag: e27c6c53-cd53-4ddb-af59-20c5eb71f7ae
+		summarizeBy: none
+		sourceColumn: consumer_consent_provided
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column consumer_disputed
+		dataType: string
+		lineageTag: 572a4884-195b-478b-86bb-27dfd8ae56a7
+		summarizeBy: none
+		sourceColumn: consumer_disputed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition complaints = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "consumer_complaints_db"),
+				    public_complaints = Source{[Schema="public",Item="complaints"]}[Data]
+				in
+				    public_complaints
+
+	changedProperty = IsHidden
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,68 @@
+table DateTable
+	lineageTag: 5451ff20-cd8c-44ca-9e24-7c79943c1150
+
+	column Date
+		formatString: General Date
+		lineageTag: 17a1ccb4-ad35-4879-89bf-f06c2d18604e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: e53b9f21-07f0-4ba7-9c24-92aca2fc926a
+			defaultHierarchy: LocalDateTable_1f86da9a-077f-4594-998e-1423e6b0bc15.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 02d27438-b38e-4ddf-9532-5b61d546b004
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 3d52493a-8a1d-4e6f-985c-eeec9907eb6b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: b5e7c1c5-7c2e-4c58-b9cc-e8e8131b84d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complaint Month'
+		formatString: General Date
+		lineageTag: 3bff97a2-e349-48a6-844d-8266f6172f97
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Complaint Month]
+
+		variation Variation
+			isDefault
+			relationship: a2d4e274-d83c-4774-ba88-126a708f2788
+			defaultHierarchy: LocalDateTable_1f1b19d1-8636-48c7-859a-96e5d5b45230.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(CALENDAR(MIN(complaints[date_received]),MAX(complaints[date_received])),"Year", YEAR([Date]),
+				    "Month", FORMAT([Date], "MMMM"),
+				    "Month Number", MONTH([Date]),
+				    "Complaint Month", DATE(YEAR([Date]), MONTH([Date]), 1)
+				)
+
+	annotation PBI_Id = a3dfc2225d9f4e5da84fa00f8d52e7b7
+

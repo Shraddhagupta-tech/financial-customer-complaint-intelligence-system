@@ -1,0 +1,42 @@
+table subproducts
+	lineageTag: ef812d37-0462-4617-bb03-0eaa5ea9c59d
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 906f6aa9-0c49-4719-86bf-89f3ccb7c0e8
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b90861a4-5988-4167-b902-e0f43d39bea7
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: d575821b-6cac-4fba-9d97-5e941d6181b7
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition subproducts = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "consumer_complaints_db"),
+				    public_subproducts = Source{[Schema="public",Item="subproducts"]}[Data]
+				in
+				    public_subproducts
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

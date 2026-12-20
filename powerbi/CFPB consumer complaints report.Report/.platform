@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CFPB consumer complaints report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6463f0f7-e495-4621-b78a-404e4dacc88b"
+  }
+}

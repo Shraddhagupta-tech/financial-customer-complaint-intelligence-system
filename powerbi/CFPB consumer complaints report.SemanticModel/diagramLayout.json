@@ -1,0 +1,144 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 271.20001220703125,
+        "y": 104.80000305175781
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 895.60001373291,
+            "y": 278.8454917706444
+          },
+          "nodeIndex": "MeasuresTable",
+          "nodeLineageTag": "876d3e2d-8f4a-493d-aea1-8c051bc161dc",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 345.10217836392144,
+            "y": 130.84992794385266
+          },
+          "nodeIndex": "complaints",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 158.22091469348015,
+            "y": 0
+          },
+          "nodeIndex": "issues",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 555.38132809270189,
+            "y": -49.982649543110369
+          },
+          "nodeIndex": "products",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 164.14099372197717,
+            "y": 483.69998564124478
+          },
+          "nodeIndex": "states",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20.588263403851329,
+            "y": 314.85416699908922
+          },
+          "nodeIndex": "responses",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 632.18827713676137,
+            "y": 145.07580826373703
+          },
+          "nodeIndex": "subproducts",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 129.74939001460234
+          },
+          "nodeIndex": "subissues",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 512.30937820788017,
+            "y": 483.70833399817843
+          },
+          "nodeIndex": "submitted_via",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 665.41174422554332,
+            "y": 280
+          },
+          "nodeIndex": "DateTable",
+          "nodeLineageTag": "5451ff20-cd8c-44ca-9e24-7c79943c1150",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

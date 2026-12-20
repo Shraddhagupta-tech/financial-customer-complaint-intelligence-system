@@ -1,0 +1,56 @@
+table responses
+	lineageTag: 16b350f5-8ee8-4e78-8398-870eef757b39
+
+	column complaint_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e696a27-165f-4e85-b0c3-192e7e54f7f7
+		summarizeBy: none
+		sourceColumn: complaint_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_public_response
+		dataType: string
+		lineageTag: 27318351-2ca1-420d-a4ee-c979c3a66fd2
+		summarizeBy: none
+		sourceColumn: company_public_response
+
+		annotation SummarizationSetBy = Automatic
+
+	column timely_response
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 945dd578-ebdc-46dc-b20a-d10f7175d948
+		summarizeBy: none
+		sourceColumn: timely_response
+
+		annotation SummarizationSetBy = Automatic
+
+	column company_response_to_consumer
+		dataType: string
+		lineageTag: fa178ff0-0a12-4e5a-a817-d4409e65d487
+		summarizeBy: none
+		sourceColumn: company_response_to_consumer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Response Status' = if('responses'[timely_response]=TRUE(),"Timely","Untimely")
+		lineageTag: f93009a2-a972-4042-b658-f80fbebcc49c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition responses = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "consumer_complaints_db"),
+				    public_responses = Source{[Schema="public",Item="responses"]}[Data]
+				in
+				    public_responses
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
